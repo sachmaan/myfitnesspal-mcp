@@ -18,6 +18,7 @@ from . import (
     exercise,
     food_logging,
     food_search,
+    intents,
     measurements,
     mfp_client,
     notes,
@@ -100,7 +101,7 @@ def parse_range(
 
 
 def _reconnect_error(exc: Exception) -> RuntimeError:
-    message = mfp_client.RECONNECT_HINT
+    message = mfp_client.reconnect_hint()
     if str(exc) != message:
         message = f"{message} (retry after refresh failed: {exc})"
     return RuntimeError(message)
@@ -942,3 +943,7 @@ async def fitness_bulk_export(
         }
 
     return await run_with_refresh(ctx, op)
+
+
+# Platform mode (AD-06): every write tool posts one intent to lake-mcp before it returns.
+intents.install(mcp)
