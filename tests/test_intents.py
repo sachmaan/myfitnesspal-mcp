@@ -154,14 +154,7 @@ def test_install_wraps_every_write_tool_only_with_intents_url(monkeypatch):
     assert intents.install(server.mcp, Posts()) == []
     monkeypatch.setenv("INTENTS_URL", "http://lake-mcp:8080/actions")
     names = intents.install(server.mcp, Posts())
-    assert set(names) >= {
-        "fitness_log_food",
-        "fitness_log_custom",
-        "fitness_create_custom",
-        "fitness_modify_food",
-        "fitness_delete_food",
-        "fitness_complete_day",
-    }
+    assert set(names) == set(intents.WRITE_TOOLS)
     assert intents.install(server.mcp, Posts()) == []  # idempotent
     tool = server.mcp._tool_manager.get_tool("fitness_log_food")
     assert tool.fn._intents_wrapped and tool.parameters["properties"].get("query")
@@ -173,10 +166,9 @@ def test_custom_items_target_the_custom_stream():
     async def ok(**kw):
         return {"ok": True}
 
-    fn = intents.wrap("fitness_create_custom", ok, posts)
+    fn = intents.wrap("fitness_create_custom_food", ok, posts)
     asyncio.run(
         fn(
-            kind="food",
             name="R-CHAT-020 test food",
             nutrition={"calories": 1},
             ctx=None,

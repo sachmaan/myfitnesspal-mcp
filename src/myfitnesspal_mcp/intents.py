@@ -90,11 +90,14 @@ def _measurement(args: dict, reply: Any) -> tuple[str, dict]:
 
 WRITE_TOOLS: dict[str, tuple[str, Callable[[dict, Any], tuple[str, dict]]]] = {
     "fitness_log_food": ("diary", _logged),
+    "fitness_quick_add": ("diary", _logged),
     "fitness_log_custom": ("diary", _logged),
     "fitness_modify_food": ("diary", _modified),
     "fitness_delete_food": ("diary", _deleted),
     "fitness_complete_day": ("diary", _completed),
-    "fitness_create_custom": ("custom", _custom),
+    "fitness_create_custom_food": ("custom", _custom),
+    "fitness_create_saved_meal": ("custom", _custom),
+    "fitness_create_recipe": ("custom", _custom),
     "fitness_delete_custom": ("custom", _custom_gone),
     "fitness_log_weight": ("measurements", _measurement),
     "fitness_log_water": ("water", _measurement),
